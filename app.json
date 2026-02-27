@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "SafeGuard: Women Safety App",
-    "slug": "safeguard-women-safety-app-mg2gjjr",
+    "name": "SafeHer",
+    "slug": "safeher",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -15,14 +15,18 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.rork.safeguard-women-safety-app-mg2gjjr"
+      "bundleIdentifier": "com.rork.safeher"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "app.rork.safeguard_women_safety_app_mg2gjjr"
+      "package": "com.rork.safeher",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
@@ -35,17 +39,24 @@
         }
       ],
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationAlwaysPermission": "Allow SafeHer to use your location even in the background for your safety."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
     },
+    "owner": "smit96",
     "extra": {
       "router": {
         "origin": "https://rork.com/"
       },
       "eas": {
-        "projectId": "63a01163-a812-42fb-90cd-4d17e3dcff2e"
+        "projectId": "7f5acf3e-8c19-4ab9-8835-75c34db0fa46"
       }
     }
   }

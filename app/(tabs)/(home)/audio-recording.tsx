@@ -51,7 +51,7 @@ export default function AudioRecordingScreen() {
     };
 
     useEffect(() => {
-        let interval: NodeJS.Timeout;
+        let interval: ReturnType<typeof setInterval>;
         if (isRecording) {
             Animated.loop(
                 Animated.sequence([

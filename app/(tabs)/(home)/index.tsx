@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Platform, Linking, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AlertTriangle, Shield } from 'lucide-react-native';
+import { AlertTriangle, Shield, User } from 'lucide-react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '@/constants/colors';
@@ -63,9 +63,9 @@ export default function HomeScreen() {
                                 </Text>
                             </View>
                         </View>
-                        <View style={styles.shieldBadge}>
-                            <Shield size={20} color={Colors.primary} />
-                        </View>
+                        <TouchableOpacity style={styles.shieldBadge} onPress={() => router.push('/(home)/profile' as any)}>
+                            <User size={20} color={Colors.primary} />
+                        </TouchableOpacity>
                     </View>
 
                     <View style={styles.sosSection}>
@@ -102,9 +102,7 @@ export default function HomeScreen() {
                                 subtitle="Emergency call"
                                 color={Colors.danger}
                                 onPress={() => {
-                                    import('react-native').then(({ Linking }) => {
-                                        Linking.openURL('tel:112');
-                                    });
+                                    Linking.openURL('tel:112');
                                 }}
                                 testID="emergency-call-action"
                             />
